@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Teclado mecánico",
+    "category": "Periféricos",
+    "price": 59.99
+  },
+  {
+    "id": 2,
+    "name": "Monitor 27 pulgadas",
+    "category": "Monitores",
+    "price": 199.99
+  },
+  {
+    "id": 3,
+    "name": "Ratón inalámbrico",
+    "category": "Periféricos",
+    "price": 29.99
+  }
+]
