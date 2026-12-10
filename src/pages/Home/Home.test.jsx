@@ -3,159 +3,159 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import Home from './Home';
 import products from '../../../assets/data.json';
 
-describe('Home - integración', () => {
-  describe('Estado inicial', () => {
-    it('muestra todos los productos al cargar', () => {
+describe('Home - integration', () => {
+  describe('Initial state', () => {
+    it('shows all products on load', () => {
       render(<Home />);
-      expect(screen.getByText('Teclado mecánico')).toBeInTheDocument();
-      expect(screen.getByText('Monitor 27 pulgadas')).toBeInTheDocument();
-      expect(screen.getByText('Ratón inalámbrico')).toBeInTheDocument();
+      expect(screen.getByText('Mechanical keyboard')).toBeInTheDocument();
+      expect(screen.getByText('27-inch Monitor')).toBeInTheDocument();
+      expect(screen.getByText('Wireless mouse')).toBeInTheDocument();
     });
 
-    it('el buscador está vacío al inicio', () => {
+    it('the search field is empty at start', () => {
       render(<Home />);
-      const input = screen.getByLabelText('Buscar productos');
+      const input = screen.getByLabelText('Search products');
       expect(input.value).toBe('');
     });
 
-    it('la categoría "Todas" aparece seleccionada al inicio', () => {
+    it('the category "All" is selected at start', () => {
       render(<Home />);
-      const select = screen.getByLabelText('Categoría');
-      expect(select.value).toBe('Todas');
+      const select = screen.getByLabelText('Category');
+      expect(select.value).toBe('All');
     });
   });
 
-  describe('Búsqueda por nombre', () => {
-    it('filtra los productos al escribir un nombre', () => {
+  describe('Search by name', () => {
+    it('filters products when typing a name', () => {
       render(<Home />);
-      const input = screen.getByLabelText('Buscar productos');
+      const input = screen.getByLabelText('Search products');
       fireEvent.change(input, { target: { value: 'monitor' } });
-      expect(screen.getByText('Monitor 27 pulgadas')).toBeInTheDocument();
-      expect(screen.queryByText('Teclado mecánico')).not.toBeInTheDocument();
-      expect(screen.queryByText('Ratón inalámbrico')).not.toBeInTheDocument();
+      expect(screen.getByText('27-inch Monitor')).toBeInTheDocument();
+      expect(screen.queryByText('Mechanical keyboard')).not.toBeInTheDocument();
+      expect(screen.queryByText('Wireless mouse')).not.toBeInTheDocument();
     });
 
-    it('funciona con coincidencias parciales', () => {
+    it('works with partial matches', () => {
       render(<Home />);
-      const input = screen.getByLabelText('Buscar productos');
-      fireEvent.change(input, { target: { value: 'tecl' } });
-      expect(screen.getByText('Teclado mecánico')).toBeInTheDocument();
-      expect(screen.getAllByText(/Teclado/).length).toBe(1);
+      const input = screen.getByLabelText('Search products');
+      fireEvent.change(input, { target: { value: 'key' } });
+      expect(screen.getByText('Mechanical keyboard')).toBeInTheDocument();
+      expect(screen.getAllByText(/keyboard/i).length).toBe(1);
     });
 
-    it('no muestra productos que no coinciden', () => {
+    it('does not show products that do not match', () => {
       render(<Home />);
-      const input = screen.getByLabelText('Buscar productos');
+      const input = screen.getByLabelText('Search products');
       fireEvent.change(input, { target: { value: 'zzz' } });
-      expect(screen.queryByText('Teclado mecánico')).not.toBeInTheDocument();
-      expect(screen.queryByText('Monitor 27 pulgadas')).not.toBeInTheDocument();
-      expect(screen.queryByText('Ratón inalámbrico')).not.toBeInTheDocument();
+      expect(screen.queryByText('Mechanical keyboard')).not.toBeInTheDocument();
+      expect(screen.queryByText('27-inch Monitor')).not.toBeInTheDocument();
+      expect(screen.queryByText('Wireless mouse')).not.toBeInTheDocument();
     });
   });
 
-  describe('Filtro por categoría', () => {
-    it('mostrar únicamente los productos de la categoría seleccionada', () => {
+  describe('Category filter', () => {
+    it('shows only products from the selected category', () => {
       render(<Home />);
-      const select = screen.getByLabelText('Categoría');
-      fireEvent.change(select, { target: { value: 'Monitores' } });
-      expect(screen.getByText('Monitor 27 pulgadas')).toBeInTheDocument();
-      expect(screen.queryByText('Teclado mecánico')).not.toBeInTheDocument();
-      expect(screen.queryByText('Ratón inalámbrico')).not.toBeInTheDocument();
+      const select = screen.getByLabelText('Category');
+      fireEvent.change(select, { target: { value: 'Monitors' } });
+      expect(screen.getByText('27-inch Monitor')).toBeInTheDocument();
+      expect(screen.queryByText('Mechanical keyboard')).not.toBeInTheDocument();
+      expect(screen.queryByText('Wireless mouse')).not.toBeInTheDocument();
     });
 
-    it('volver a "Todas" elimina el filtro de categoría', () => {
+    it('returning to "All" removes the category filter', () => {
       render(<Home />);
-      const select = screen.getByLabelText('Categoría');
-      fireEvent.change(select, { target: { value: 'Monitores' } });
-      expect(screen.queryByText('Teclado mecánico')).not.toBeInTheDocument();
+      const select = screen.getByLabelText('Category');
+      fireEvent.change(select, { target: { value: 'Monitors' } });
+      expect(screen.queryByText('Mechanical keyboard')).not.toBeInTheDocument();
 
-      fireEvent.change(select, { target: { value: 'Todas' } });
-      expect(screen.getByText('Teclado mecánico')).toBeInTheDocument();
-      expect(screen.getByText('Monitor 27 pulgadas')).toBeInTheDocument();
-      expect(screen.getByText('Ratón inalámbrico')).toBeInTheDocument();
+      fireEvent.change(select, { target: { value: 'All' } });
+      expect(screen.getByText('Mechanical keyboard')).toBeInTheDocument();
+      expect(screen.getByText('27-inch Monitor')).toBeInTheDocument();
+      expect(screen.getByText('Wireless mouse')).toBeInTheDocument();
     });
   });
 
-  describe('Filtros combinados', () => {
-    it('aplica ambos filtros mediante lógica AND', () => {
+  describe('Combined filters', () => {
+    it('applies both filters using AND logic', () => {
       render(<Home />);
-      const input = screen.getByLabelText('Buscar productos');
-      const select = screen.getByLabelText('Categoría');
+      const input = screen.getByLabelText('Search products');
+      const select = screen.getByLabelText('Category');
 
-      fireEvent.change(input, { target: { value: 'teclado' } });
-      fireEvent.change(select, { target: { value: 'Periféricos' } });
+      fireEvent.change(input, { target: { value: 'keyboard' } });
+      fireEvent.change(select, { target: { value: 'Peripherals' } });
 
-      expect(screen.getByText('Teclado mecánico')).toBeInTheDocument();
-      expect(screen.queryByText('Ratón inalámbrico')).not.toBeInTheDocument();
+      expect(screen.getByText('Mechanical keyboard')).toBeInTheDocument();
+      expect(screen.queryByText('Wireless mouse')).not.toBeInTheDocument();
     });
 
-    it('filtros combinados sin coincidencias muestra estado vacío', () => {
+    it('combined filters without matches shows empty state', () => {
       render(<Home />);
-      const input = screen.getByLabelText('Buscar productos');
-      const select = screen.getByLabelText('Categoría');
+      const input = screen.getByLabelText('Search products');
+      const select = screen.getByLabelText('Category');
 
       fireEvent.change(input, { target: { value: 'monitor' } });
-      fireEvent.change(select, { target: { value: 'Periféricos' } });
+      fireEvent.change(select, { target: { value: 'Peripherals' } });
 
-      expect(screen.queryByText('Monitor 27 pulgadas')).not.toBeInTheDocument();
-      expect(screen.getByText('No se encontraron productos')).toBeInTheDocument();
+      expect(screen.queryByText('27-inch Monitor')).not.toBeInTheDocument();
+      expect(screen.getByText('No products found')).toBeInTheDocument();
     });
   });
 
-  describe('Estado vacío', () => {
-    it('muestra "No se encontraron productos" cuando no hay coincidencias', () => {
+  describe('Empty state', () => {
+    it('shows "No products found" when there are no matches', () => {
       render(<Home />);
-      const input = screen.getByLabelText('Buscar productos');
+      const input = screen.getByLabelText('Search products');
       fireEvent.change(input, { target: { value: 'zzz' } });
-      expect(screen.getByText('No se encontraron productos')).toBeInTheDocument();
-      expect(screen.queryByText('Teclado mecánico')).not.toBeInTheDocument();
+      expect(screen.getByText('No products found')).toBeInTheDocument();
+      expect(screen.queryByText('Mechanical keyboard')).not.toBeInTheDocument();
     });
 
-    it('no muestra productos cuando el resultado es un array vacío', () => {
+    it('does not show products when the result is an empty array', () => {
       render(<Home />);
-      const input = screen.getByLabelText('Buscar productos');
-      fireEvent.change(input, { target: { value: 'producto inexistente' } });
-      expect(screen.queryByText('Teclado mecánico')).not.toBeInTheDocument();
-      expect(screen.queryByText('Monitor 27 pulgadas')).not.toBeInTheDocument();
-      expect(screen.queryByText('Ratón inalámbrico')).not.toBeInTheDocument();
+      const input = screen.getByLabelText('Search products');
+      fireEvent.change(input, { target: { value: 'nonexistent product' } });
+      expect(screen.queryByText('Mechanical keyboard')).not.toBeInTheDocument();
+      expect(screen.queryByText('27-inch Monitor')).not.toBeInTheDocument();
+      expect(screen.queryByText('Wireless mouse')).not.toBeInTheDocument();
     });
   });
 
-  describe('Actualización reactiva', () => {
-    it('los resultados cambian automáticamente al modificar los filtros', () => {
+  describe('Reactive update', () => {
+    it('results change automatically when modifying filters', () => {
       render(<Home />);
-      const input = screen.getByLabelText('Buscar productos');
+      const input = screen.getByLabelText('Search products');
 
-      fireEvent.change(input, { target: { value: 'teclado' } });
-      expect(screen.getByText('Teclado mecánico')).toBeInTheDocument();
-      expect(screen.queryByText('Monitor 27 pulgadas')).not.toBeInTheDocument();
+      fireEvent.change(input, { target: { value: 'keyboard' } });
+      expect(screen.getByText('Mechanical keyboard')).toBeInTheDocument();
+      expect(screen.queryByText('27-inch Monitor')).not.toBeInTheDocument();
 
       fireEvent.change(input, { target: { value: 'monitor' } });
-      expect(screen.getByText('Monitor 27 pulgadas')).toBeInTheDocument();
-      expect(screen.queryByText('Teclado mecánico')).not.toBeInTheDocument();
+      expect(screen.getByText('27-inch Monitor')).toBeInTheDocument();
+      expect(screen.queryByText('Mechanical keyboard')).not.toBeInTheDocument();
     });
 
-    it('limpiar los filtros devuelve todos los productos', () => {
+    it('clearing filters returns all products', () => {
       render(<Home />);
-      const input = screen.getByLabelText('Buscar productos');
-      const select = screen.getByLabelText('Categoría');
+      const input = screen.getByLabelText('Search products');
+      const select = screen.getByLabelText('Category');
 
       fireEvent.change(input, { target: { value: 'monitor' } });
-      fireEvent.change(select, { target: { value: 'Monitores' } });
-      expect(screen.queryByText('Teclado mecánico')).not.toBeInTheDocument();
+      fireEvent.change(select, { target: { value: 'Monitors' } });
+      expect(screen.queryByText('Mechanical keyboard')).not.toBeInTheDocument();
 
       fireEvent.change(input, { target: { value: '' } });
-      fireEvent.change(select, { target: { value: 'Todas' } });
-      expect(screen.getByText('Teclado mecánico')).toBeInTheDocument();
-      expect(screen.getByText('Monitor 27 pulgadas')).toBeInTheDocument();
-      expect(screen.getByText('Ratón inalámbrico')).toBeInTheDocument();
+      fireEvent.change(select, { target: { value: 'All' } });
+      expect(screen.getByText('Mechanical keyboard')).toBeInTheDocument();
+      expect(screen.getByText('27-inch Monitor')).toBeInTheDocument();
+      expect(screen.getByText('Wireless mouse')).toBeInTheDocument();
     });
   });
 
-  describe('Accesibilidad básica', () => {
-    it('el enlace "Saltar al contenido" apunta al contenido principal', () => {
+  describe('Basic accessibility', () => {
+    it('the "Skip to content" link points to the main content', () => {
       render(<Home />);
-      const skipLink = screen.getByText('Saltar al contenido');
+      const skipLink = screen.getByText('Skip to content');
       expect(skipLink).toHaveAttribute('href', '#main-content');
     });
   });

@@ -5,7 +5,7 @@ export default function CategoryFilter({ value, onChange, categories }) {
   return (
     <div className={styles.wrapper}>
       <label htmlFor="category-select" className={styles.label}>
-        Categoría
+        Category
       </label>
       <select
         id="category-select"
@@ -13,7 +13,7 @@ export default function CategoryFilter({ value, onChange, categories }) {
         value={value}
         onChange={(event) => onChange(event.target.value)}
       >
-        <option value="Todas">Todas</option>
+        <option value="All">All</option>
         {categories.map((category) => (
           <option key={category} value={category}>
             {category}

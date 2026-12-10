@@ -5,7 +5,7 @@ export default function SearchBar({ value, onChange }) {
   return (
     <div className={styles.wrapper}>
       <label htmlFor="search-input" className={styles.label}>
-        Buscar productos
+        Search products
       </label>
       <input
         id="search-input"
@@ -13,7 +13,7 @@ export default function SearchBar({ value, onChange }) {
         className={styles.input}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        placeholder="Buscar por nombre..."
+        placeholder="Search by name..."
       />
     </div>
   );

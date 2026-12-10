@@ -2,124 +2,124 @@ import { describe, it, expect } from 'vitest';
 import { filterProducts } from './filterProducts';
 
 const products = [
-  { id: 1, name: 'Teclado mecánico', category: 'Periféricos', price: 59.99 },
-  { id: 2, name: 'Monitor 27 pulgadas', category: 'Monitores', price: 199.99 },
-  { id: 3, name: 'Ratón inalámbrico', category: 'Periféricos', price: 29.99 },
+  { id: 1, name: 'Mechanical keyboard', category: 'Peripherals', price: 59.99 },
+  { id: 2, name: '27-inch Monitor', category: 'Monitors', price: 199.99 },
+  { id: 3, name: 'Wireless mouse', category: 'Peripherals', price: 29.99 },
 ];
 
 describe('filterProducts', () => {
-  describe('Comportamiento base', () => {
-    it('devuelve todos los productos cuando search y category están vacíos', () => {
+  describe('Base behavior', () => {
+    it('returns all products when search and category are empty', () => {
       const result = filterProducts(products, '', '');
       expect(result).toHaveLength(3);
       expect(result).toEqual(products);
     });
 
-    it('no modifica el array original de productos', () => {
+    it('does not modify the original products array', () => {
       const originalLength = products.length;
       const originalFirst = products[0].name;
-      filterProducts(products, 'teclado', 'Periféricos');
+      filterProducts(products, 'keyboard', 'Peripherals');
       expect(products).toHaveLength(originalLength);
       expect(products[0].name).toBe(originalFirst);
     });
 
-    it('devuelve un nuevo array, no una referencia al original', () => {
+    it('returns a new array, not a reference to the original', () => {
       const result = filterProducts(products, '', '');
       expect(result).not.toBe(products);
     });
   });
 
-  describe('Búsqueda por nombre', () => {
-    it('filtra por nombre con coincidencia parcial y case-insensitive', () => {
-      const result = filterProducts(products, 'tecl', '');
+  describe('Search by name', () => {
+    it('filters by name with partial and case-insensitive match', () => {
+      const result = filterProducts(products, 'key', '');
       expect(result).toHaveLength(1);
-      expect(result[0].name).toBe('Teclado mecánico');
+      expect(result[0].name).toBe('Mechanical keyboard');
 
-      const resultUpper = filterProducts(products, 'TECLADO', '');
+      const resultUpper = filterProducts(products, 'KEYBOARD', '');
       expect(resultUpper).toHaveLength(1);
-      expect(resultUpper[0].name).toBe('Teclado mecánico');
+      expect(resultUpper[0].name).toBe('Mechanical keyboard');
     });
 
-    it('ignora espacios en blanco alrededor del texto de búsqueda', () => {
-      const result = filterProducts(products, '  teclado  ', '');
+    it('ignores whitespace around the search text', () => {
+      const result = filterProducts(products, '  keyboard  ', '');
       expect(result).toHaveLength(1);
-      expect(result[0].name).toBe('Teclado mecánico');
+      expect(result[0].name).toBe('Mechanical keyboard');
     });
 
-    it('búsqueda con solo espacios se trata como vacía y devuelve todos', () => {
+    it('search with only whitespace is treated as empty and returns all', () => {
       const result = filterProducts(products, '   ', '');
       expect(result).toHaveLength(3);
     });
 
-    it('devuelve array vacío cuando no hay coincidencias por nombre', () => {
+    it('returns empty array when there are no name matches', () => {
       const result = filterProducts(products, 'zzz', '');
       expect(result).toHaveLength(0);
     });
   });
 
-  describe('Filtrado por categoría', () => {
-    it('filtra por categoría válida', () => {
-      const result = filterProducts(products, '', 'Periféricos');
+  describe('Category filtering', () => {
+    it('filters by valid category', () => {
+      const result = filterProducts(products, '', 'Peripherals');
       expect(result).toHaveLength(2);
-      expect(result.every((p) => p.category === 'Periféricos')).toBe(true);
+      expect(result.every((p) => p.category === 'Peripherals')).toBe(true);
     });
 
-    it('no filtra por categoría cuando category es "Todas"', () => {
-      const result = filterProducts(products, '', 'Todas');
+    it('does not filter by category when category is "All"', () => {
+      const result = filterProducts(products, '', 'All');
       expect(result).toHaveLength(3);
     });
 
-    it('categoría inexistente devuelve array vacío', () => {
-      const result = filterProducts(products, '', 'Inexistente');
+    it('nonexistent category returns empty array', () => {
+      const result = filterProducts(products, '', 'Nonexistent');
       expect(result).toHaveLength(0);
     });
 
-    it('producto sin categoría definida se excluye del filtrado por categoría', () => {
-      const productsSinCategoria = [
+    it('product without defined category is excluded from category filtering', () => {
+      const productsWithoutCategory = [
         ...products,
-        { id: 4, name: 'Producto sin categoría', category: undefined, price: 10 },
+        { id: 4, name: 'Product without category', category: undefined, price: 10 },
       ];
-      const result = filterProducts(productsSinCategoria, '', 'Periféricos');
+      const result = filterProducts(productsWithoutCategory, '', 'Peripherals');
       expect(result).toHaveLength(2);
-      expect(result.every((p) => p.category === 'Periféricos')).toBe(true);
+      expect(result.every((p) => p.category === 'Peripherals')).toBe(true);
     });
   });
 
-  describe('Filtros combinados', () => {
-    it('aplica ambos filtros simultáneamente (AND)', () => {
-      const result = filterProducts(products, 'teclado', 'Periféricos');
+  describe('Combined filters', () => {
+    it('applies both filters simultaneously (AND)', () => {
+      const result = filterProducts(products, 'keyboard', 'Peripherals');
       expect(result).toHaveLength(1);
-      expect(result[0].name).toBe('Teclado mecánico');
+      expect(result[0].name).toBe('Mechanical keyboard');
 
-      const resultEmpty = filterProducts(products, 'monitor', 'Periféricos');
+      const resultEmpty = filterProducts(products, 'monitor', 'Peripherals');
       expect(resultEmpty).toHaveLength(0);
     });
 
-    it('combinación de filtros sin coincidencias devuelve array vacío', () => {
-      const result = filterProducts(products, 'teclado', 'Monitores');
+    it('combination of filters without matches returns empty array', () => {
+      const result = filterProducts(products, 'keyboard', 'Monitors');
       expect(result).toHaveLength(0);
     });
 
-    it('solo nombre activo, categoría "Todas"', () => {
-      const result = filterProducts(products, 'monitor', 'Todas');
+    it('only name active, category "All"', () => {
+      const result = filterProducts(products, 'monitor', 'All');
       expect(result).toHaveLength(1);
-      expect(result[0].name).toBe('Monitor 27 pulgadas');
+      expect(result[0].name).toBe('27-inch Monitor');
     });
 
-    it('solo categoría activa, búsqueda vacía', () => {
-      const result = filterProducts(products, '', 'Periféricos');
+    it('only category active, empty search', () => {
+      const result = filterProducts(products, '', 'Peripherals');
       expect(result).toHaveLength(2);
     });
   });
 
-  describe('Casos límite de datos', () => {
-    it('array de productos vacío devuelve array vacío', () => {
+  describe('Edge cases of data', () => {
+    it('empty products array returns empty array', () => {
       const result = filterProducts([], '', '');
       expect(result).toHaveLength(0);
     });
 
-    it('array de productos vacío con filtros devuelve array vacío', () => {
-      const result = filterProducts([], 'teclado', 'Periféricos');
+    it('empty products array with filters returns empty array', () => {
+      const result = filterProducts([], 'keyboard', 'Peripherals');
       expect(result).toHaveLength(0);
     });
   });

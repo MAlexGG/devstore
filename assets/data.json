@@ -1,20 +1,20 @@
 [
   {
     "id": 1,
-    "name": "Teclado mecánico",
-    "category": "Periféricos",
+    "name": "Mechanical keyboard",
+    "category": "Peripherals",
     "price": 59.99
   },
   {
     "id": 2,
-    "name": "Monitor 27 pulgadas",
-    "category": "Monitores",
+    "name": "27-inch Monitor",
+    "category": "Monitors",
     "price": 199.99
   },
   {
     "id": 3,
-    "name": "Ratón inalámbrico",
-    "category": "Periféricos",
+    "name": "Wireless mouse",
+    "category": "Peripherals",
     "price": 29.99
   }
 ]

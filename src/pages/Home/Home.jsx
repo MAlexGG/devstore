@@ -8,7 +8,7 @@ import styles from './Home.module.css';
 
 export default function Home() {
   const [search, setSearch] = useState('');
-  const [category, setCategory] = useState('Todas');
+  const [category, setCategory] = useState('All');
 
   const categories = Array.from(
     new Set(products.map((product) => product.category).filter(Boolean))
@@ -19,7 +19,7 @@ export default function Home() {
   return (
     <>
       <a href="#main-content" className={styles.skipLink}>
-        Saltar al contenido
+        Skip to content
       </a>
       <main id="main-content" className={styles.page}>
       <h1 className={styles.title}>DevStore</h1>
@@ -30,7 +30,7 @@ export default function Home() {
       </section>
 
       {filteredProducts.length === 0 ? (
-        <p className={styles.emptyMessage}>No se encontraron productos</p>
+        <p className={styles.emptyMessage}>No products found</p>
       ) : (
         <ProductList products={filteredProducts} />
       )}
