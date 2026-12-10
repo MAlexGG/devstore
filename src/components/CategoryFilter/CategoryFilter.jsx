@@ -1,25 +1,25 @@
 import React from 'react';
 import styles from './CategoryFilter.module.css';
 
-export default function CategoryFilter({ value, onChange, categories }) {
+export default function CategoryFilter({ value, onChange, categories, ariaLabel }) {
   return (
-    <div className={styles.wrapper}>
-      <label htmlFor="category-select" className={styles.label}>
+    <label className={styles.selectLabel}>
+      <span className={styles.selectLabelText}>
         Category
-      </label>
+      </span>
       <select
         id="category-select"
-        className={styles.select}
+        aria-label={ariaLabel}
         value={value}
-        onChange={(event) => onChange(event.target.value)}
+        onChange={(e) => onChange(e.target.value)}
+        className={styles.select}
       >
-        <option value="All">All</option>
         {categories.map((category) => (
-          <option key={category} value={category}>
-            {category}
+          <option key={category.value} value={category.value}>
+            {category.label}
           </option>
         ))}
       </select>
-    </div>
+    </label>
   );
 }

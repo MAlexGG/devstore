@@ -1,0 +1,130 @@
+[
+  {
+    "id": 1,
+    "title": "Oak Dining Chair",
+    "category": "Furniture",
+    "price": "$145.00",
+    "image": "/images/products/oak-dining-chair.jpg",
+    "alt": "Vintage mid-century solid oak dining chair with woven seat"
+  },
+  {
+    "id": 2,
+    "title": "Olive Wool Trench Coat",
+    "category": "Apparel",
+    "price": "$92.00",
+    "image": "/images/products/wool-coat.jpg",
+    "alt": "Pre-owned olive green wool and linen trench coat on a wooden hanger"
+  },
+  {
+    "id": 3,
+    "title": "Moss Stoneware Vase",
+    "category": "Ceramics & Home",
+    "price": "$38.00",
+    "image": "/images/products/stoneware-vase.jpg",
+    "alt": "Handcrafted speckled brown and moss green stoneware ceramic vase"
+  },
+  {
+    "id": 4,
+    "title": "Brass & Enamel Desk Lamp",
+    "category": "Lighting",
+    "price": "$118.00",
+    "image": "/images/products/brass-enamel-desk-lamp.jpg",
+    "alt": "Vintage brushed brass and forest green enamel desk lamp"
+  },
+  {
+    "id": 5,
+    "title": "Jazz Vinyl Record Crate",
+    "category": "Collectibles",
+    "price": "$64.00",
+    "image": "/images/products/jazz-vinyl-record-crate.jpg",
+    "alt": "Wooden crate filled with classic vintage jazz vinyl records"
+  },
+  {
+    "id": 6,
+    "title": "Cognac Leather Satchel",
+    "category": "Apparel",
+    "price": "$110.00",
+    "image": "/images/products/leather-satchel.jpg",
+    "alt": "Worn cognac brown full-grain leather messenger satchel with brass buckles"
+  },
+  {
+    "id": 7,
+    "title": "Walnut Writing Desk",
+    "category": "Furniture",
+    "price": "$320.00",
+    "image": "/images/products/walnut-writing-desk.jpg",
+    "alt": "Compact vintage walnut wood writing desk with tapered legs"
+  },
+  {
+    "id": 8,
+    "title": "Plaid Wool Blanket",
+    "category": "Ceramics & Home",
+    "price": "$54.00",
+    "image": "/images/products/plaid-wool-blanket.jpg",
+    "alt": "Folded plaid wool throw blanket in forest green and chestnut brown"
+  },
+  {
+    "id": 9,
+    "title": "Earthware Clay Teapot Set",
+    "category": "Ceramics & Home",
+    "price": "$48.00",
+    "image": "/images/products/stoneware-vase.jpg",
+    "alt": "Earthy brown clay teapot with two matching ceramic cups"
+  },
+  {
+    "id": 10,
+    "title": "Vintage Instant Film Camera",
+    "category": "Collectibles",
+    "price": "$85.00",
+    "image": "/images/products/walnut-writing-desk.jpg",
+    "alt": "Classic instant film camera with brown leatherette grip"
+  },
+  {
+    "id": 11,
+    "title": "Woven Rattan Wall Mirror",
+    "category": "Ceramics & Home",
+    "price": "$76.00",
+    "image": "/images/products/plaid-wool-blanket.jpg",
+    "alt": "Round woven natural rattan and cane wall mirror"
+  },
+  {
+    "id": 12,
+    "title": "Washed Chore Denim Jacket",
+    "category": "Apparel",
+    "price": "$68.00",
+    "image": "/images/products/leather-satchel.jpg",
+    "alt": "Vintage washed chore jacket with brass buttons"
+  },
+  {
+    "id": 13,
+    "title": "Sage Glazed Terracotta Planter",
+    "category": "Ceramics & Home",
+    "price": "$34.00",
+    "image": "/images/products/stoneware-vase.jpg",
+    "alt": "Sage green glazed terracotta indoor planter pot with saucer"
+  },
+  {
+    "id": 14,
+    "title": "Walnut & Brass Mantel Clock",
+    "category": "Collectibles",
+    "price": "$95.00",
+    "image": "/images/products/walnut-writing-desk.jpg",
+    "alt": "Vintage walnut wood and brass analog mantel clock"
+  },
+  {
+    "id": 15,
+    "title": "Framed Botanical Fern Prints",
+    "category": "Ceramics & Home",
+    "price": "$58.00",
+    "image": "/images/products/jazz-vinyl-record-crate.jpg",
+    "alt": "Pair of framed vintage botanical fern illustrations in oak frames"
+  },
+  {
+    "id": 16,
+    "title": "Handwoven Kilim Accent Rug",
+    "category": "Furniture",
+    "price": "$165.00",
+    "image": "/images/products/plaid-wool-blanket.jpg",
+    "alt": "Rolled handwoven kilim rug in sage green and warm brown stripes"
+  }
+]

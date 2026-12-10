@@ -1,12 +1,27 @@
 import React from 'react';
 import styles from './ProductCard.module.css';
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ item }) {
   return (
-    <article className={styles.card} aria-label={`Product: ${product.name}`}>
-      <h3 className={styles.title}>{product.name}</h3>
-      <p className={styles.category}>{product.category}</p>
-      <p className={styles.price}>${(Number.isFinite(product.price) ? product.price : 0).toFixed(2)}</p>
-    </article>
+    <a
+      href="#"
+      aria-label={`View ${item.title}`}
+      className={styles.card}
+    >
+      <div className={styles.imageWrapper}>
+        <img
+          src={item.image}
+          alt={item.alt}
+          className={styles.productImage}
+        />
+      </div>
+      <div className={styles.cardContent}>
+        <div className={styles.cardHeader}>
+          <span className={styles.categoryPill}>{item.category}</span>
+          <h3 className={styles.cardTitle}>{item.title}</h3>
+        </div>
+        <p className={styles.cardPrice}>{item.price}</p>
+      </div>
+    </a>
   );
 }

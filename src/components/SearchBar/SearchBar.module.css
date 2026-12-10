@@ -1,36 +1,79 @@
-.wrapper {
+.searchForm {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  align-items: center;
   width: 100%;
-  max-width: 400px;
 }
 
-.label {
-  display: block;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--color-text, #111827);
+.searchIcon {
+  position: absolute;
+  left: 0.875rem;
+  font-family: "Material Symbols Outlined";
+  font-size: 1.25rem;
+  color: var(--color-on-surface-variant, #424842);
+  pointer-events: none;
 }
 
-.input {
+.searchInput {
   width: 100%;
-  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md, 8px);
+  background-color: var(--color-surface-container-lowest, #FFFFFF);
+  border: 1px solid var(--color-outline, #727972);
+  padding-left: 2.75rem;
+  padding-right: 3rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  font-family: var(--font-body, "Lato", sans-serif);
   font-size: 1rem;
-  border: 1px solid var(--color-border, #d1d5db);
-  border-radius: var(--radius, 0.375rem);
-  background-color: var(--color-input-background, #ffffff);
-  color: var(--color-text, #111827);
-  box-sizing: border-box;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  font-weight: 400;
+  letter-spacing: 0px;
+  line-height: 1.5rem;
+  color: var(--color-on-surface, #1F1B14);
+  outline: none;
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+  transition-delay: 0ms;
+  transition-timing-function: ease-out;
 }
 
-.input:focus {
-  outline: 2px solid var(--color-focus, #3b82f6);
+.searchInput::placeholder {
+  color: color-mix(in srgb, var(--color-on-surface-variant, #424842) 75%, transparent);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--color-primary, #163823);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary, #163823) 30%, transparent);
+}
+
+.submitButton {
+  position: absolute;
+  right: 0.375rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-md, 8px);
+  color: var(--color-primary, #163823);
+  outline: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+  transition-delay: 0ms;
+  transition-timing-function: ease-out;
+}
+
+.submitButton:hover {
+  background-color: var(--color-surface-container, #F6ECE1);
+}
+
+.submitButton:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-primary, #163823);
   outline-offset: 2px;
-  border-color: var(--color-focus, #3b82f6);
 }
 
-.input::placeholder {
-  color: var(--color-placeholder, #9ca3af);
+.submitButton .material-symbols-outlined {
+  font-size: 1.25rem;
 }

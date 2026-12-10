@@ -1,39 +1,57 @@
-.wrapper {
+.selectLabel {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.25rem;
   width: 100%;
-  max-width: 300px;
 }
 
-.label {
-  display: block;
+.selectLabelText {
+  font-family: var(--font-label, "Lato", sans-serif);
   font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--color-text, #111827);
+  font-weight: 700;
+  letter-spacing: 0.1px;
+  line-height: 1.25rem;
+  color: var(--color-on-surface-variant, #424842);
+  margin: 0;
 }
 
 .select {
   width: 100%;
-  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md, 8px);
+  background-color: var(--color-surface-container-lowest, #FFFFFF);
+  border: 1px solid var(--color-outline, #727972);
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  font-family: var(--font-body, "Lato", sans-serif);
   font-size: 1rem;
-  border: 1px solid var(--color-border, #d1d5db);
-  border-radius: var(--radius, 0.375rem);
-  background-color: var(--color-input-background, #ffffff);
-  color: var(--color-text, #111827);
-  box-sizing: border-box;
-  cursor: pointer;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  font-weight: 400;
+  letter-spacing: 0px;
+  line-height: 1.5rem;
+  color: var(--color-on-surface, #1F1B14);
+  outline: none;
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+  transition-delay: 0ms;
+  transition-timing-function: ease-out;
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23727972'%3e%3cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3e%3c/svg%3e");
   background-repeat: no-repeat;
-  background-position: right 0.75rem center;
-  background-size: 1rem;
-  padding-right: 2.5rem;
+  background-position: right 0.875rem center;
+  background-size: 1rem 1rem;
 }
 
 .select:focus {
-  outline: 2px solid var(--color-focus, #3b82f6);
-  outline-offset: 2px;
-  border-color: var(--color-focus, #3b82f6);
+  outline: none;
+  border-color: var(--color-primary, #163823);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary, #163823) 30%, transparent);
+}
+
+.select option {
+  font-family: var(--font-body, "Lato", sans-serif);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0px;
+  line-height: 1.5rem;
+  color: var(--color-on-surface, #1F1B14);
 }
