@@ -1,0 +1,14 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-surface, #FFF8F2);
+  color: var(--color-on-surface, #1F1B14);
+  font-family: var(--font-body, "Lato", sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.main {
+  flex: 1;
+}

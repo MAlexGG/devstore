@@ -1,25 +1,29 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import Home from './Home';
 import products from '../../assets/data.json';
+
+const renderWithRouter = (component) =>
+  render(<MemoryRouter>{component}</MemoryRouter>);
 
 describe('Home - integration', () => {
   describe('Initial state', () => {
     it('shows all products on load', () => {
-      render(<Home />);
+      renderWithRouter(<Home />);
       expect(screen.getByText('Oak Dining Chair')).toBeInTheDocument();
       expect(screen.getByText('Olive Wool Trench Coat')).toBeInTheDocument();
       expect(screen.getByText('Moss Stoneware Vase')).toBeInTheDocument();
     });
 
     it('the search field is empty at start', () => {
-      render(<Home />);
+      renderWithRouter(<Home />);
       const input = screen.getByLabelText('Search products by name');
       expect(input.value).toBe('');
     });
 
     it('the category "All" is selected at start', () => {
-      render(<Home />);
+      renderWithRouter(<Home />);
       const select = screen.getByLabelText('Category');
       expect(select.value).toBe('all');
     });
@@ -27,7 +31,7 @@ describe('Home - integration', () => {
 
   describe('Search by name', () => {
     it('filters products when typing a name', () => {
-      render(<Home />);
+      renderWithRouter(<Home />);
       const input = screen.getByLabelText('Search products by name');
       fireEvent.change(input, { target: { value: 'chair' } });
       expect(screen.getByText('Oak Dining Chair')).toBeInTheDocument();
@@ -36,7 +40,7 @@ describe('Home - integration', () => {
     });
 
     it('works with partial matches', () => {
-      render(<Home />);
+      renderWithRouter(<Home />);
       const input = screen.getByLabelText('Search products by name');
       fireEvent.change(input, { target: { value: 'oak' } });
       expect(screen.getByText('Oak Dining Chair')).toBeInTheDocument();
@@ -44,7 +48,7 @@ describe('Home - integration', () => {
     });
 
     it('does not show products that do not match', () => {
-      render(<Home />);
+      renderWithRouter(<Home />);
       const input = screen.getByLabelText('Search products by name');
       fireEvent.change(input, { target: { value: 'zzz' } });
       expect(screen.queryByText('Oak Dining Chair')).not.toBeInTheDocument();
@@ -55,7 +59,7 @@ describe('Home - integration', () => {
 
   describe('Category filter', () => {
     it('shows only products from the selected category', () => {
-      render(<Home />);
+      renderWithRouter(<Home />);
       const select = screen.getByLabelText('Category');
       fireEvent.change(select, { target: { value: 'Furniture' } });
       expect(screen.getByText('Oak Dining Chair')).toBeInTheDocument();
@@ -64,7 +68,7 @@ describe('Home - integration', () => {
     });
 
     it('returning to "All" removes the category filter', () => {
-      render(<Home />);
+      renderWithRouter(<Home />);
       const select = screen.getByLabelText('Category');
       fireEvent.change(select, { target: { value: 'Lighting' } });
       expect(screen.queryByText('Oak Dining Chair')).not.toBeInTheDocument();
@@ -78,7 +82,7 @@ describe('Home - integration', () => {
 
   describe('Combined filters', () => {
     it('applies both filters using AND logic', () => {
-      render(<Home />);
+      renderWithRouter(<Home />);
       const input = screen.getByLabelText('Search products by name');
       const select = screen.getByLabelText('Category');
 
@@ -90,7 +94,7 @@ describe('Home - integration', () => {
     });
 
     it('combined filters without matches shows empty state', () => {
-      render(<Home />);
+      renderWithRouter(<Home />);
       const input = screen.getByLabelText('Search products by name');
       const select = screen.getByLabelText('Category');
 
@@ -104,7 +108,7 @@ describe('Home - integration', () => {
 
   describe('Empty state', () => {
     it('shows "No products found" when there are no matches', () => {
-      render(<Home />);
+      renderWithRouter(<Home />);
       const input = screen.getByLabelText('Search products by name');
       fireEvent.change(input, { target: { value: 'zzz' } });
       expect(screen.getByText('No matching items found')).toBeInTheDocument();
@@ -112,7 +116,7 @@ describe('Home - integration', () => {
     });
 
     it('does not show products when the result is an empty array', () => {
-      render(<Home />);
+      renderWithRouter(<Home />);
       const input = screen.getByLabelText('Search products by name');
       fireEvent.change(input, { target: { value: 'nonexistent product' } });
       expect(screen.queryByText('Oak Dining Chair')).not.toBeInTheDocument();
@@ -123,7 +127,7 @@ describe('Home - integration', () => {
 
   describe('Reactive update', () => {
     it('results change automatically when modifying filters', () => {
-      render(<Home />);
+      renderWithRouter(<Home />);
       const input = screen.getByLabelText('Search products by name');
 
       fireEvent.change(input, { target: { value: 'desk' } });
@@ -136,7 +140,7 @@ describe('Home - integration', () => {
     });
 
     it('clearing filters returns all products', () => {
-      render(<Home />);
+      renderWithRouter(<Home />);
       const input = screen.getByLabelText('Search products by name');
       const select = screen.getByLabelText('Category');
 
@@ -154,7 +158,7 @@ describe('Home - integration', () => {
 
   describe('Basic accessibility', () => {
     it('the "Skip to content" link points to the main content', () => {
-      render(<Home />);
+      renderWithRouter(<Home />);
       const skipLink = screen.getByText('Skip to catalog');
       expect(skipLink).toHaveAttribute('href', '#main-content');
     });

@@ -1,14 +1,3 @@
-.body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  background-color: var(--color-surface, #FFF8F2);
-  color: var(--color-on-surface, #1F1B14);
-  font-family: var(--font-body, "Lato", sans-serif);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
 .skipLink {
   position: absolute;
   top: -10000px;
@@ -33,14 +22,6 @@
   left: 0.5rem;
 }
 
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  background-color: var(--color-surface, #FFF8F2);
-  border-bottom: 1px solid var(--color-outline-variant, #C2C8C0);
-}
-
 .container {
   max-width: 1280px;
   width: 100%;
@@ -52,137 +33,10 @@
   padding-bottom: 1rem;
 }
 
-.headerContainer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
 .catalogContainer {
   display: flex;
   flex-direction: column;
   gap: 2rem;
-}
-
-.logoLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: var(--radius-md, 8px);
-  outline: none;
-  text-decoration: none;
-  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
-  transition-delay: 0ms;
-  transition-timing-function: ease-out;
-}
-
-.logoLink:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--color-primary, #163823);
-  border-color: var(--color-primary, #163823);
-  outline-offset: 2px;
-}
-
-.logoIcon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 9999px;
-  background-color: var(--color-primary, #163823);
-  color: var(--color-on-primary, #ffffff);
-  flex-shrink: 0;
-}
-
-.logoText {
-  display: flex;
-  flex-direction: column;
-}
-
-.brandName {
-  font-family: var(--font-headline, "Libre Baskerville", sans-serif);
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 0px;
-  line-height: 1;
-  color: var(--color-primary, #163823);
-  margin: 0;
-}
-
-.brandSubtitle {
-  font-family: var(--font-body, "Lato", sans-serif);
-  font-size: 0.875rem;
-  font-weight: 400;
-  letter-spacing: 0px;
-  line-height: 24px;
-  color: var(--color-on-surface-variant, #424842);
-  margin: 0;
-}
-
-.signInLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 9999px;
-  padding: 0.25rem 0.75rem;
-  background-color: var(--color-surface-container-low, #FCF2E6);
-  border: 1px solid var(--color-outline-variant, #C2C8C0);
-  color: var(--color-on-surface, #1F1B14);
-  font-family: var(--font-label, "Lato", sans-serif);
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.2px;
-  line-height: 20px;
-  outline: none;
-  text-decoration: none;
-  transition: border-color 150ms ease-out;
-  transition-delay: 0ms;
-  transition-timing-function: ease-out;
-}
-
-.signInLink:hover {
-  border-color: var(--color-primary, #163823);
-}
-
-.signInLink:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--color-primary, #163823);
-  outline-offset: 2px;
-}
-
-.avatarWrapper {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 9999px;
-  overflow: hidden;
-  border: 1px solid var(--color-secondary, #815432);
-  background-color: var(--color-surface-container, #F6ECE1);
-  flex-shrink: 0;
-}
-
-.avatarImage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.signInText {
-  font-family: var(--font-label, "Lato", sans-serif);
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.2px;
-  line-height: 20px;
-  color: var(--color-on-surface, #1F1B14);
-}
-
-.main {
-  flex: 1;
 }
 
 .introSection {
@@ -301,18 +155,6 @@
   gap: 1rem;
   width: 100%;
   box-sizing: border-box;
-}
-
-.emptyStateVisible {
-  display: flex;
-}
-
-.emptyStateHidden {
-  display: none;
-}
-
-.hidden {
-  display: none;
 }
 
 .emptyIcon {
@@ -497,132 +339,8 @@
   border-color: var(--color-primary, #163823);
 }
 
-.footer {
-  background-color: var(--color-surface-container, #F6ECE1);
-  border-top: 1px solid var(--color-outline-variant, #C2C8C0);
-  margin-top: auto;
-}
-
-.footerGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  padding-top: 2rem;
-  padding-bottom: 2rem;
-}
-
-.footerBrand {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.footerBrandName {
-  font-family: var(--font-headline, "Libre Baskerville", sans-serif);
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 0px;
-  line-height: 1;
-  color: var(--color-primary, #163823);
-  margin: 0;
-}
-
-.footerBrandText {
-  font-family: var(--font-body, "Lato", sans-serif);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.1px;
-  line-height: 1rem;
-  color: var(--color-on-surface-variant, #424842);
-  max-width: 42ch;
-  margin: 0;
-}
-
-.footerContact {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.footerLegal {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.footerHeading {
-  font-family: var(--font-label, "Lato", sans-serif);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.2px;
-  line-height: 1rem;
-  color: var(--color-on-surface, #1F1B14);
-  margin: 0;
-}
-
-.footerList {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  font-family: var(--font-body, "Lato", sans-serif);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0px;
-  line-height: 1rem;
-  color: var(--color-on-surface-variant, #424842);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.footerLink {
-  color: var(--color-on-surface-variant, #424842);
-  text-decoration: underline;
-  text-decoration-color: var(--color-outline-variant, #C2C8C0);
-  outline: none;
-  border-radius: var(--radius-md, 8px);
-  transition: color 150ms ease-out;
-  transition-delay: 0ms;
-  transition-timing-function: ease-out;
-}
-
-.footerLink:hover {
-  color: var(--color-primary, #163823);
-}
-
-.footerLink:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--color-primary, #163823);
-  outline-offset: 2px;
-}
-
-.footerBottom {
-  border-top: 1px solid var(--color-outline-variant, #C2C8C0);
-}
-
-.footerBottomInner {
-  max-width: 1280px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.footerCopyright {
-  font-family: var(--font-body, "Lato", sans-serif);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.1px;
-  line-height: 1rem;
-  color: var(--color-on-surface-variant, #424842);
-  margin: 0;
+.hidden {
+  display: none;
 }
 
 @media (min-width: 640px) {
@@ -652,14 +370,6 @@
   .resultsSummary {
     font-size: 0.875rem;
     line-height: 1.25rem;
-  }
-
-  .footerGrid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .footerBottomInner {
-    flex-direction: row;
   }
 }
 
@@ -704,13 +414,5 @@
 
   .filterBar {
     padding: 1.5rem;
-  }
-
-  .footerGrid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .footerBottomInner {
-    flex-direction: row;
   }
 }

@@ -56,3 +56,14 @@ The developer is learning agentic coding.
 - Identify relevant React concepts.
 - Do not hide important implementation details.
 - Encourage understanding rather than blindly generating code.
+
+## Shared Components and Layouts
+
+- Before creating a new page, inspect the existing components and layouts.
+- Shared UI elements such as headers, navigation bars, footers, and page wrappers must be implemented as reusable components.
+- Do not duplicate shared UI elements across pages.
+- Create a shared layout when multiple pages use the same structural elements.
+- Use React Router layouts and nested routes when appropriate.
+- Keep page-specific content inside the page component.
+- Reuse existing components before creating new ones.
+- If a new reusable component or layout is needed, create it in the appropriate shared directory following the existing project structure.

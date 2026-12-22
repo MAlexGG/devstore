@@ -1,0 +1,142 @@
+.container {
+  max-width: 1280px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.footer {
+  background-color: var(--color-surface-container, #F6ECE1);
+  border-top: 1px solid var(--color-outline-variant, #C2C8C0);
+  margin-top: auto;
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.footerBrand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footerBrandName {
+  font-family: var(--font-headline, "Libre Baskerville", sans-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0px;
+  line-height: 1;
+  color: var(--color-primary, #163823);
+  margin: 0;
+}
+
+.footerBrandText {
+  font-family: var(--font-body, "Lato", sans-serif);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.1px;
+  line-height: 1rem;
+  color: var(--color-on-surface-variant, #424842);
+  max-width: 42ch;
+  margin: 0;
+}
+
+.footerContact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footerHeading {
+  font-family: var(--font-label, "Lato", sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 1rem;
+  color: var(--color-on-surface, #1F1B14);
+  margin: 0;
+}
+
+.footerList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-family: var(--font-body, "Lato", sans-serif);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0px;
+  line-height: 1rem;
+  color: var(--color-on-surface-variant, #424842);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footerLink {
+  color: var(--color-on-surface-variant, #424842);
+  text-decoration: underline;
+  text-decoration-color: var(--color-outline-variant, #C2C8C0);
+  outline: none;
+  border-radius: var(--radius-md, 8px);
+  transition: color 150ms ease-out;
+  transition-delay: 0ms;
+  transition-timing-function: ease-out;
+}
+
+.footerLink:hover {
+  color: var(--color-primary, #163823);
+}
+
+.footerLink:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-primary, #163823);
+  outline-offset: 2px;
+}
+
+.footerBottom {
+  border-top: 1px solid var(--color-outline-variant, #C2C8C0);
+}
+
+.footerBottomInner {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.footerCopyright {
+  font-family: var(--font-body, "Lato", sans-serif);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.1px;
+  line-height: 1rem;
+  color: var(--color-on-surface-variant, #424842);
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .footerGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footerBottomInner {
+    flex-direction: row;
+  }
+}
