@@ -1,0 +1,282 @@
+.cardSection {
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.card {
+  background-color: var(--color-surface-container-lowest, #FFFFFF);
+  border: 1px solid var(--color-outline-variant, #C2C8C0);
+  border-radius: var(--radius-md, 8px);
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cardHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.heading {
+  font-family: var(--font-headline, "Libre Baskerville", sans-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+  line-height: 2rem;
+  color: var(--color-on-surface, #1F1B14);
+  margin: 0;
+}
+
+.context {
+  font-family: var(--font-body, "Lato", sans-serif);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-on-surface-variant, #424842);
+  margin: 0;
+  max-width: 42ch;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.label {
+  font-family: var(--font-label, "Lato", sans-serif);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 20px;
+  color: var(--color-on-surface, #1F1B14);
+  margin: 0;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 0.75rem;
+  color: var(--color-on-surface-variant, #424842);
+  font-size: 1.125rem;
+  pointer-events: none;
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+}
+
+.input {
+  width: 100%;
+  background-color: var(--color-surface-container-lowest, #FFFFFF);
+  border: 1px solid var(--color-outline, #727972);
+  border-radius: var(--radius-md, 8px);
+  padding-left: 2.5rem;
+  padding-right: 0.875rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  font-family: var(--font-body, "Lato", sans-serif);
+  font-size: 1rem;
+  color: var(--color-on-surface, #1F1B14);
+  outline: none;
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.input:focus {
+  border-color: var(--color-primary, #163823);
+  box-shadow: 0 0 0 2px var(--color-primary, #163823);
+}
+
+.inputPassword {
+  padding-right: 3rem;
+}
+
+.inputError {
+  border-color: var(--color-error, #BA1A1A);
+}
+
+.inputError:focus {
+  border-color: var(--color-error, #BA1A1A);
+  box-shadow: 0 0 0 2px var(--color-error, #BA1A1A);
+}
+
+.errorMessage {
+  font-family: var(--font-body, "Lato", sans-serif);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+  color: var(--color-error, #BA1A1A);
+  margin: 0;
+}
+
+.passwordLabelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.forgotLink {
+  font-family: var(--font-body, "Lato", sans-serif);
+  font-size: 0.875rem;
+  color: var(--color-secondary, #815432);
+  text-decoration: underline;
+  outline: none;
+  border-radius: var(--radius-md, 8px);
+  transition: color 150ms ease-out;
+}
+
+.forgotLink:hover {
+  color: var(--color-primary, #163823);
+}
+
+.forgotLink:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-primary, #163823);
+  outline-offset: 2px;
+}
+
+.toggleButton {
+  position: absolute;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-sm, 4px);
+  background: none;
+  border: none;
+  color: var(--color-on-surface-variant, #424842);
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+  transition: color 150ms ease-out;
+}
+
+.toggleButton:hover {
+  color: var(--color-primary, #163823);
+}
+
+.toggleButton:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-primary, #163823);
+  outline-offset: 2px;
+}
+
+.feedback {
+  font-family: var(--font-body, "Lato", sans-serif);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+  color: var(--color-primary, #163823);
+  background-color: var(--color-surface-container-low, #FCF2E6);
+  border: 1px solid var(--color-outline-variant, #C2C8C0);
+  border-radius: var(--radius-md, 8px);
+  padding: 0.5rem;
+  margin: 0;
+}
+
+.submitButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-radius: var(--radius-md, 8px);
+  background-color: var(--color-primary, #163823);
+  color: var(--color-on-primary, #ffffff);
+  font-family: var(--font-label, "Lato", sans-serif);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 20px;
+  outline: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+
+.submitButton:hover {
+  background-color: var(--color-primary-container, #2D4F38);
+}
+
+.submitButton:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-primary, #163823);
+  outline-offset: 2px;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-outline-variant, #C2C8C0);
+}
+
+.footerText {
+  font-family: var(--font-body, "Lato", sans-serif);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1rem;
+  color: var(--color-on-surface-variant, #424842);
+  margin: 0;
+}
+
+.registerLink {
+  font-family: var(--font-label, "Lato", sans-serif);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 20px;
+  color: var(--color-primary, #163823);
+  text-decoration: underline;
+  outline: none;
+  border-radius: var(--radius-md, 8px);
+  transition: color 150ms ease-out;
+}
+
+.registerLink:hover {
+  color: var(--color-primary-container, #2D4F38);
+}
+
+.registerLink:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-primary, #163823);
+  outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: 2rem;
+  }
+}

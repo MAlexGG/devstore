@@ -1,0 +1,174 @@
+.logoLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-md, 8px);
+  outline: none;
+  text-decoration: none;
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+  transition-delay: 0ms;
+  transition-timing-function: ease-out;
+}
+
+.logoLink:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-primary, #163823);
+  border-color: var(--color-primary, #163823);
+  outline-offset: 2px;
+}
+
+.logoIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-primary, #163823);
+  color: var(--color-on-primary, #ffffff);
+  flex-shrink: 0;
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+}
+
+.brandName {
+  font-family: var(--font-headline, "Libre Baskerville", sans-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0px;
+  line-height: 1;
+  color: var(--color-primary, #163823);
+  margin: 0;
+}
+
+.brandSubtitle {
+  font-family: var(--font-body, "Lato", sans-serif);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0px;
+  line-height: 24px;
+  color: var(--color-on-surface-variant, #424842);
+  margin: 0;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-primary, #163823);
+  text-decoration: none;
+  font-family: var(--font-label, "Lato", sans-serif);
+  font-size: var(--size-label-lg, 14px);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 20px;
+  border-radius: var(--radius-md, 8px);
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-outline-variant, #C2C8C0);
+  outline: none;
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+
+.backLink:hover {
+  background-color: var(--color-surface-container-low, #FCF2E6);
+}
+
+.backLink:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-primary, #163823);
+  outline-offset: 2px;
+}
+
+.signInLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  background-color: var(--color-surface-container-low, #FCF2E6);
+  border: 1px solid var(--color-outline-variant, #C2C8C0);
+  color: var(--color-on-surface, #1F1B14);
+  font-family: var(--font-label, "Lato", sans-serif);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 20px;
+  outline: none;
+  text-decoration: none;
+  transition: border-color 150ms ease-out;
+  transition-delay: 0ms;
+  transition-timing-function: ease-out;
+}
+
+.signInLink:hover {
+  border-color: var(--color-primary, #163823);
+}
+
+.signInLink:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-primary, #163823);
+  outline-offset: 2px;
+}
+
+.avatarWrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 1px solid var(--color-secondary, #815432);
+  background-color: var(--color-surface-container, #F6ECE1);
+  flex-shrink: 0;
+}
+
+.avatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.signInText {
+  font-family: var(--font-label, "Lato", sans-serif);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 20px;
+  color: var(--color-on-surface, #1F1B14);
+}
+
+@media (max-width: 395px) {
+  .backLinkText {
+    display: none;
+  }
+
+  .backLink {
+    gap: 0;
+    justify-content: center;
+    padding: 0.5rem;
+    width: auto;
+    min-width: unset;
+  }
+
+  .headerBrand {
+    flex-shrink: 0;
+  }
+
+  .logoIcon {
+    flex-shrink: 0;
+  }
+
+  .brandName {
+    white-space: nowrap;
+  }
+
+  .brandSubtitle {
+    white-space: nowrap;
+  }
+}

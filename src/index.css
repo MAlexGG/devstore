@@ -1,0 +1,6 @@
+/* Reset global de box-sizing para evitar desbordamientos y scroll horizontal en cualquier resolución */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
